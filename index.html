@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Greeting</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align:center; padding:60px; }
+    h1 { font-size: 42px; }
+    .card { max-width:500px; margin:auto; border:1px solid #eee; padding:30px; border-radius:16px; box-shadow:0 10px 20px rgba(0,0,0,.05); }
+    button { padding:10px 20px; border-radius:10px; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+<div class="card" id="content">
+  <h2>Welcome 🎉</h2>
+  <p>Click the button to begin.</p>
+  <button onclick="ask()">Start</button>
+</div>
+
+<script>
+function ask() {
+  const name = prompt("What is your name?");
+  const box = document.getElementById("content");
+
+  if (name && name.trim()) {
+    box.innerHTML = `
+      <h1>Happy New Year! 🎊</h1>
+      <p>Wishing you a joyful, healthy and successful year ahead, <strong>${name}</strong>.</p>
+      <p style="margin-top:24px;">— <b>Vinil Reddy</b></p>
+    `;
+  } else {
+    box.innerHTML = "<p>You didn't enter a name. Please refresh and try again.</p>";
+  }
+}
+</script>
+</body>
+</html>
